@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Billing</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #4c5668;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(255, 209, 220, 0.75) 0 9%, transparent 9.5%),
+                radial-gradient(circle at 88% 82%, rgba(198, 232, 224, 0.82) 0 12%, transparent 12.5%),
+                linear-gradient(135deg, #fff9ef, #f7edf7 52%, #eaf5ef);
+        }
+
+        .billing-card {
+            width: min(430px, 100%);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.82);
+            box-shadow: 0 22px 55px rgba(111, 128, 135, 0.16);
+            backdrop-filter: blur(12px);
+        }
+
+        .card-header {
+            padding: 28px 32px 24px;
+            color: #4d5f57;
+            background: linear-gradient(135deg, #dcecdf, #d9e6f2 58%, #eadcf0);
+        }
+
+        .store-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.58);
+            font-size: 24px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: -0.02em;
+        }
+
+        .card-header p {
+            margin: 6px 0 0;
+            color: #718078;
+        }
+
+        .card-body {
+            padding: 28px 32px 32px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .currency {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8b998f;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            height: 52px;
+            padding: 0 16px 0 38px;
+            border: 2px solid #edf0ea;
+            border-radius: 14px;
+            outline: none;
+            font: inherit;
+            font-size: 16px;
+            color: #4c5668;
+            background: #fdfdf9;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus {
+            border-color: #abcdb8;
+            box-shadow: 0 0 0 4px rgba(171, 205, 184, 0.18);
+        }
+
+        button {
+            width: 100%;
+            height: 54px;
+            border: 0;
+            border-radius: 14px;
+            color: #fff;
+            background: linear-gradient(135deg, #8db9a3, #82a99d);
+            box-shadow: 0 12px 24px rgba(130, 169, 157, 0.23);
+            font: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 28px rgba(130, 169, 157, 0.32);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            min-height: 86px;
+            margin-top: 20px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            border-radius: 16px;
+            background: #f2f3ed;
+        }
+
+        .result.show {
+            display: flex;
+        }
+
+        .result-status {
+            color: #879087;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .result-value {
+            margin-top: 3px;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .result-dot {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: white;
+            background: #a4b6aa;
+            font-size: 20px;
+        }
+
+        .result.profit {
+            background: #edf9f2;
+        }
+
+        .result.profit .result-dot {
+            background: #28a66a;
+        }
+
+        .result.loss {
+            background: #fff0f0;
+        }
+
+        .result.loss .result-dot {
+            background: #dc6670;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 14px;
+            }
+
+            .card-header,
+            .card-body {
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="billing-card">
+        <header class="card-header">
+            <div class="store-icon" aria-hidden="true">&#128717;</div>
+            <h1>Shop Billing</h1>
+            <p>Quick profit and loss calculator</p>
+        </header>
+
+        <section class="card-body">
+            <div class="field">
+                <label for="shoprate">Original Cost</label>
+                <div class="input-wrap">
+                    <span class="currency">&#8377;</span>
+                    <input id="shoprate" type="number" min="0" step="0.01" placeholder="Enter cost price">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="customer">Selling Price</label>
+                <div class="input-wrap">
+                    <span class="currency">&#8377;</span>
+                    <input id="customer" type="number" min="0" step="0.01" placeholder="Enter selling price">
+                </div>
+            </div>
+
+            <button type="button" onclick="calculateBill()">Calculate Bill</button>
+
+            <div id="result" class="result" role="status" aria-live="polite">
+                <div>
+                    <div id="resultStatus" class="result-status"></div>
+                    <div id="resultValue" class="result-value"></div>
+                </div>
+                <div id="resultDot" class="result-dot"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function calculateBill() {
+            const originalCost = Number(document.getElementById("shoprate").value);
+            const sellingPrice = Number(document.getElementById("customer").value);
+            const result = document.getElementById("result");
+            const status = document.getElementById("resultStatus");
+            const value = document.getElementById("resultValue");
+            const dot = document.getElementById("resultDot");
+
+            if (document.getElementById("shoprate").value === "" ||
+                document.getElementById("customer").value === "") {
+                alert("Please enter both prices.");
+                return;
+            }
+
+            if (originalCost < 0 || sellingPrice < 0) {
+                alert("Prices cannot be negative.");
+                return;
+            }
+
+            const difference = sellingPrice - originalCost;
+            result.className = "result show";
+
+            if (difference > 0) {
+                status.textContent = "Profit";
+                value.textContent = "+₹" + difference.toFixed(2);
+                dot.textContent = "↑";
+                result.classList.add("profit");
+            } else if (difference === 0) {
+                status.textContent = "No Profit or Loss";
+                value.textContent = "₹0.00";
+                dot.textContent = "—";
+            } else {
+                status.textContent = "Loss";
+                value.textContent = "-₹" + Math.abs(difference).toFixed(2);
+                dot.textContent = "↓";
+                result.classList.add("loss");
+            }
+        }
+
+        document.querySelectorAll("input").forEach((input) => {
+            input.addEventListener("keydown", (event) => {
+                if (event.key === "Enter") {
+                    calculateBill();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

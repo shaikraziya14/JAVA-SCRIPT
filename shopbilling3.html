@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>shoping billing</title>
+    <script>
+        debugger
+        function caluclatebill() {
+
+            let shoporiginalrate = Number(document.getElementById('shoprate').value);
+            let customerrate = Number(document.getElementById('custmoerrate').value);
+
+            let result = customerrate-shoporiginalrate
+
+            if (customerrate > shoporiginalrate) {
+                alert(result + "+ " + "profit")
+
+            } else if (custmoerrate == shoporiginalrate) {
+                alert("no profit")
+            } else{
+                 alert(result + "," + "loss");
+
+        }
+
+        }
+    </script>
+
+
+
+</head>
+
+<body>
+    <lable>shoporiginalrate</lable>
+    <input id="shoprate"><br>
+    <lable>customerrate</lable>
+    <input id="custmoerrate"><br>
+    <button onclick="caluclatebill()">caluclatebill</button> 
+
+
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>array </title>
+
+        <script>
+            let fruitname=['apple','banana','carrot']
+            function finditem(){
+                let indexnumber=Number(document.getElementById("indexnumber").value);
+                let result=fruitname[indexnumber];
+                alert(result);
+            }
+        </script>
+    </head>
+    <body>
+        <input id="indexnumber">
+        <button onclick="finditem()">finditem</button>
+    </body>
+</html>

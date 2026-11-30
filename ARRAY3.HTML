@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>array3</title>
+        <script>
+
+        let animalsnames = ['cat','rat','monkey','cow','buffalo'] 
+        function finditems(){
+            let indexnumber = Number(document.getElementById('indexnumber').value);
+            let result = animalsnames[indexnumber];
+            alert(result);
+        }
+        </script>
+    </head>
+    <body>
+
+        <lable>indexnumber</lable>
+        <input id ="indexnumber">
+        <button onclick ="finditems()">finditems</button>
+    </body>
+</html>

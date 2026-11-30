@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>array3</title>
+        <script>
+
+        let animalsnames = [] 
+        function additems() {
+
+            let itemname = (document.getElementById("itemname").value);
+            animalsnames.push(itemname);
+            alert(animalsnames);
+        }
+        </script>
+    </head>
+    <body>
+
+        <lable>itemname</lable>
+        <input id ="itemname">
+        <button onclick ="additems()">additems</button>
+    </body>
+</html>
