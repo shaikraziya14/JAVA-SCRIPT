@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>array5</title>
+    <script>
+        let fruitsnames = [];
+        function additems() {
+            let itemsname = (document.getElementById("itemsname").value);
+            fruitsnames.push(itemsname);
+            alert(fruitsnames);
+        }
+        function removeitems(){
+            fruitsnames.pop();
+            alert(fruitsnames);
+        }
+        function shiftitems(){
+            fruitsnames.shift()
+            alert(fruitsnames);
+        }
+        function unshiftitems(){
+              let itemsname = (document.getElementById("itemsname").value);
+            fruitsnames.unshift(itemsname)
+            alert(fruitsnames);
+        }
+    </script>
+</head>
+
+<body>
+    <lable>itemsname</lable>
+    <input id="itemsname">
+    
+    <button onclick="additems()">push method</button>
+    <button onclick="removeitems()">pop method</button>
+     <button onclick="shiftitems()">shift method</button>
+     <button onclick="unshiftitems()">unshift method</button>
+</body>
+
+</html>

@@ -6,9 +6,12 @@
     <script>
         let fruitsnames = [];
         function additems() {
-
             let itemsname = (document.getElementById("itemsname").value);
             fruitsnames.push(itemsname);
+            alert(fruitsnames);
+        }
+        function removeitems(){
+            fruitsnames.pop();
             alert(fruitsnames);
         }
     </script>
@@ -18,6 +21,7 @@
     <lable>itemsname</lable>
     <input id="itemsname">
     <button onclick="additems()">additems</button>
+    <button onclick="removeitems()">removeitems</button>
 </body>
 
 </html>

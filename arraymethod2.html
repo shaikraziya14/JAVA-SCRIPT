@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>arraymethods</title>
+<script>
+
+    let booknames = [];
+        function additems(){
+            let itemnames =(document.getElementById("itemnames").value);
+            booknames.push(itemnames);
+            alert(booknames)
+    }
+
+    function removeitems(){
+        booknames.pop(itemnames);
+        alert(booknames)
+    }
+
+    function shiftitems(){
+        booknames.shift(itemnames);
+        alert(booknames)
+    }
+    function unshiftitems(){
+         let itemnames =(document.getElementById("itemnames").value);
+        booknames.unshift(itemnames);
+        alert(booknames)
+    }
+</script>
+</head>
+<body>
+    <lable>itemnames</lable>
+    <input id="itemnames">
+
+    <button onclick ="additems()">pushmethod</button>
+    <button onclick ="removeitems()">popmethod</button>
+    <button onclick ="shiftitems()">shiftmethod</button>
+    <button onclick ="unshiftitems()">unshiftnmethod</button>
+</body>
+    </html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>arraymethod3</title>
+    <script>
+
+        let petnames = [];
+        function additems() {
+            let itemnames = (document.getElementById("itemnames").value);
+            petnames.push(itemnames);
+            document.getElementById("itemnames").value = '';
+            alert(petnames)
+        }
+
+        function removeitems() {
+            petnames.pop(itemnames);
+            alert(petnames)
+        }
+        function shiftitems() {
+            petnames.shift(itemnames);
+            alert(petnames)
+        }
+        function unshiftitems() {
+            let itemnames = (document.getElementById("itemnames").value);
+            petnames.unshift(itemnames);
+            document.getElementById("itemnames").value = '';
+            alert(petnames)
+        }
+
+    </script>
+</head>
+
+<body>
+
+    <lable>itemnames</lable>
+    <input id="itemnames">
+
+    <button onclick="additems()">pushmethod</button>
+    <button onclick="removeitems()">popmethod</button>
+    <button onclick="shiftitems()">shiftmethod</button>
+    <button onclick="unshiftitems()">unshiftmethod</button>
+
+</body>
+
+</html>

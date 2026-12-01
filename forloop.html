@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<HTML>
+
+<head>
+    <title>for loop</title>
+    <script>
+        let numberarray = []
+        function addvalue() {
+            let valuenumber = Number(document.getElementById("valuenumber").value);
+            numberarray.push(valuenumber);
+            console.log(numberarray)
+            document.getElementById("valuenumber").value='';
+        }
+        function checkvalue(){
+            debugger
+             let answer=0;
+            for(let i=0;i < numberarray.length;i++) {
+                answer +=  numberarray[i];
+            }
+            alert(answer);
+        }
+    </script>
+</head>
+
+<body>
+
+<label>enter a number</label>
+<input id="valuenumber">
+<button onclick="addvalue()">add value</button>
+<button onclick="checkvalue()">check value</button>
+
+</body>
+</HTML>
